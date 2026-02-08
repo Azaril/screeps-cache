@@ -20,7 +20,7 @@ pub trait FastCacheMaybeGet<'a, T, R> {
 // Option
 //
 
-impl<'a, T> FastCacheExpiration<T> for &'a mut Option<T> {
+impl<T> FastCacheExpiration<T> for &mut Option<T> {
     fn expire_with<X>(self, expiration: X) -> Self
     where
         X: FnOnce(&T) -> bool,
@@ -53,7 +53,7 @@ impl<'a, T> FastCacheMaybeGet<'a, T, &'a T> for &'a mut Option<T> {
 // Refcell
 //
 
-impl<'a, T> FastCacheExpiration<T> for &'a RefCell<Option<T>> {
+impl<T> FastCacheExpiration<T> for &RefCell<Option<T>> {
     fn expire_with<X>(self, expiration: X) -> Self
     where
         X: FnOnce(&T) -> bool,
